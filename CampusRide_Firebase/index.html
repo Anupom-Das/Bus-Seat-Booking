@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08152e">
-  <title>CampusRide | University Bus Booking</title>
+  <title>NSTU Ride | University Bus Booking</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script src="firebase-config.js"></script>
   <script src="app.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">CR</span><span>CampusRide<small>UNIVERSITY TRANSPORT</small></span></a>
+  <a class="brand" href="#"><span class="brand-mark">NR</span><span>NSTU Ride<small>UNIVERSITY TRANSPORT</small></span></a>
   <nav><a href="#booking">Book a seat</a><a href="#my-bookings">My bookings</a><a class="nav-admin" href="admin.html">Admin</a></nav>
 </header>
 
@@ -22,7 +23,7 @@
   <section class="hero">
     <div class="hero-copy">
       <span class="eyebrow">SMART CAMPUS TRANSPORT</span>
-      <h1>Your journey.<br><em>Your seat.</em></h1>
+      <h1>NSTU.<br><em>Bus Booking.</em></h1>
       <p>Choose your bus, reserve an available seat and keep your digital booking confirmation.</p>
       <a class="primary-btn" href="#booking">Book your seat <span>↗</span></a>
       <div class="hero-note"><span class="live-dot"></span> Live seat availability across devices</div>
@@ -73,7 +74,7 @@
     <div id="myBookings" class="my-bookings"><div class="empty-state">Your confirmed bookings will appear here.</div></div>
   </section>
 </main>
-<footer><span>CampusRide</span><span>University Transport Booking</span><a href="admin.html">Administration ↗</a></footer>
+<footer><span>NSTURide</span><span>Concept, Design & Development by Anupom Das.</span><a href="admin.html">Administration ↗</a></footer>
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card"><button id="closeModal" class="close-btn" aria-label="Close">×</button><span class="eyebrow">BOOKING CONFIRMED</span><h2 id="modalTitle">Your seat is reserved.</h2><p id="modalMessage"></p><div id="ticketPreview" class="ticket-preview"></div><button id="downloadTicket" class="primary-btn full">Download ticket PDF ↓</button></div>
