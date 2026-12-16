@@ -1,0 +1,76 @@
+CAMPUSRIDE — FIREBASE ONLINE BUS BOOKING
+========================================
+
+গুরুত্বপূর্ণ:
+এই ZIP-এ আপনার আগের firebase.js থেকে Firebase project-এর Web App config নেওয়া হয়েছে।
+কিন্তু আগের ফাইলে Realtime Database URL ছিল না। তাই Firebase Console থেকে সঠিক URL বসাতে হবে।
+এই একবারের Firebase setup ছাড়া অনলাইন booking চালু হবে না। ZIP deploy করলেই cloud database নিজে থেকে তৈরি হয় না।
+
+A. FIREBASE CONSOLE SETUP (একবারই করতে হবে)
+-------------------------------------------
+1) https://console.firebase.google.com/ খুলে adinath-seat-booking project নির্বাচন করুন।
+2) Build > Realtime Database > Create Database চাপুন।
+   - Database তৈরি হলে উপরে দেখানো URL কপি করুন।
+   - URL সাধারণত https://<database-name>.<region>.firebasedatabase.app অথবা
+     https://<project-id>-default-rtdb.firebaseio.com ধরনের হয়।
+   - নিজের Console-এ দেখানো URL-টাই ব্যবহার করবেন; অনুমান করে লিখবেন না।
+3) Build > Authentication > Get started > Sign-in method:
+   - Anonymous: Enable
+   - Email/Password: Enable
+4) Authentication > Users > Add user:
+   - Admin-এর জন্য একটি ইমেইল ও শক্তিশালী পাসওয়ার্ড তৈরি করুন।
+   - তৈরি হওয়া user-এর UID কপি করুন।
+5) Realtime Database > Rules-এ database.rules.json ফাইলের সম্পূর্ণ content paste করে Publish করুন।
+6) Realtime Database > Data-তে root-এর নিচে admins node তৈরি করুন:
+   admins
+     <ADMIN_UID>
+       true
+   অর্থাৎ UID-টি key হবে এবং value হবে boolean true (string "true" নয়)।
+
+B. ZIP-এ DATABASE URL বসানো
+---------------------------
+1) firebase-config.js ফাইল Notepad-এ খুলুন।
+2) databaseURL: "PASTE_YOUR_REALTIME_DATABASE_URL_HERE"
+   এখানে Firebase Console থেকে কপি করা URL বসান।
+3) Save করুন। অন্য config values আগে থেকেই আপনার দেওয়া Firebase project অনুযায়ী বসানো।
+
+C. DEPLOY
+---------
+NETLIFY (সহজ পদ্ধতি):
+1) ZIP Extract করুন।
+2) Netlify-তে লগইন করে Add new site > Deploy manually নির্বাচন করুন।
+3) Extract করা CampusRide_Firebase ফোল্ডারটি drag-and-drop করুন।
+4) Deploy complete হলে site URL খুলুন।
+5) Admin: আপনার-site-url/admin.html
+
+গুরুত্বপূর্ণ: firebase-config.js-এ databaseURL বসানোর পরেই deploy করবেন।
+পরবর্তীতে config বদলালে updated folder আবার deploy করতে হবে।
+
+D. কীভাবে কাজ করবে
+------------------
+- শিক্ষার্থীরা Anonymous Firebase Authentication দিয়ে নিরাপদে booking করবে।
+- Seat status public authenticated users-কে দেখানো হবে, কিন্তু student details public read করা যাবে না।
+- Full booking details শুধু admins/<UID> = true অনুমোদিত admin account পড়তে পারবে।
+- Admin email/password দিয়ে sign in করবে।
+- Admin cancel করলে booking ও seat status দুটোই মুছে যাবে।
+- একই seat-এর simultaneous booking-এ Realtime Database transaction প্রথম সফল request-টিকে reserve করবে।
+- My bookings তালিকা browser profile-এর local list থেকে নিজের UID মিলিয়ে দেখায়।
+- Firebase-এ booking data থাকবে; browser refresh বা অন্য device থেকেও seat availability দেখা যাবে।
+
+E. LIMITATION / SECURITY NOTE
+-----------------------------
+- Admin UID অবশ্যই admins/<UID> = true হিসেবে manually provision করতে হবে।
+- Admin account password কারও সঙ্গে share করবেন না।
+- Firebase project-এর API key browser-এ থাকা স্বাভাবিক; security মূলত Authentication ও Database Rules দিয়ে হয়।
+- Rules publish না করলে app secure হবে না।
+- Firebase Console-এর config, rules, Authentication setup user-এর project owner access ছাড়া ChatGPT থেকে publish করা সম্ভব নয়।
+- এই package-এ email OTP, route scheduling, payment, QR scan validation, server-side Cloud Functions অন্তর্ভুক্ত নয়।
+- Production rollout-এর আগে Firebase Rules Simulator-এ student/admin read/write cases পরীক্ষা করুন।
+
+TROUBLESHOOTING
+---------------
+"Firebase setup incomplete": firebase-config.js-এ databaseURL বসেনি।
+"Permission denied": Anonymous + Email/Password provider enable হয়েছে কি না, rules publish হয়েছে কি না,
+এবং admins/<UID> boolean true আছে কি না যাচাই করুন।
+Admin sign in হচ্ছে না: Authentication > Users-এ account আছে কি না এবং password ঠিক কি না দেখুন।
+Seat status আটকে আছে: Realtime Database-এর seatStatus node-এ stale true value থাকলে Admin login করে সংশ্লিষ্ট booking/seat পরিষ্কার করুন; প্রয়োজন হলে Console Data-তে যাচাই করুন।

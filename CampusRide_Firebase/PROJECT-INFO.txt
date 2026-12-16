@@ -1,0 +1,2 @@
+CampusRide Firebase Edition
+Files: index.html, admin.html, app.js, admin.js, style.css, firebase-config.js, firebase-init.js, database.rules.json, netlify.toml, SETUP-GUIDE-BN.txt

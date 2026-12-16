@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08152e"><title>Admin | CampusRide</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script><script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">CR</span><span>CampusRide<small>ADMINISTRATION</small></span></a><nav><a href="index.html">← Public booking</a></nav></header>
+<main class="admin-main">
+  <section id="loginView" class="login-wrap">
+    <div class="login-card"><span class="eyebrow">RESTRICTED ACCESS</span><h1>Admin sign in</h1><p class="muted">Sign in with the administrator account configured in Firebase.</p>
+      <form id="loginForm"><label>Email address<input id="adminEmail" type="email" autocomplete="username" required placeholder="admin@example.com"></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary-btn full" type="submit">Sign in securely →</button><p id="loginError" class="error-text"></p></form>
+    </div>
+  </section>
+  <section id="dashboardView" class="hidden">
+    <div class="admin-heading"><div><span class="eyebrow">CONTROL CENTRE</span><h1>Booking overview</h1><p class="muted">Live reservations from all connected devices.</p></div><button id="logoutBtn" class="outline-btn">Sign out</button></div>
+    <div class="stats-grid"><div class="stat-card"><span>TOTAL BOOKINGS</span><strong id="totalCount">0</strong></div><div class="stat-card"><span>BUS 1</span><strong id="bus1Count">0</strong></div><div class="stat-card"><span>BUS 2</span><strong id="bus2Count">0</strong></div><div class="stat-card"><span>BUS 3</span><strong id="bus3Count">0</strong></div></div>
+    <div class="table-panel"><div class="table-toolbar"><div><span class="eyebrow">RESERVATION REGISTER</span><h2>All bookings</h2></div><div class="toolbar-actions"><input id="searchBookings" placeholder="Search name, seat, batch…"><select id="filterBus"><option value="all">All buses</option><option value="1">Bus 1</option><option value="2">Bus 2</option><option value="3">Bus 3</option></select><button id="exportCsv" class="outline-btn">Export CSV ↓</button></div></div>
+      <div class="table-scroll"><table><thead><tr><th>BUS / SEAT</th><th>STUDENT</th><th>DEPARTMENT</th><th>BATCH</th><th>MOBILE</th><th>BOOKED AT</th><th>ACTION</th></tr></thead><tbody id="bookingRows"><tr><td colspan="7" class="empty-cell">Loading bookings…</td></tr></tbody></table></div>
+    </div>
+    <p id="adminStatus" class="muted admin-status"></p>
+  </section>
+</main>
+<footer><span>CampusRide Admin</span><span>Protected by Firebase Authentication & Database Rules</span><a href="index.html">Public site ↗</a></footer>
+</body></html>

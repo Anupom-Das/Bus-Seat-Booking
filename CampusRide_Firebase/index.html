@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08152e">
+  <title>CampusRide | University Bus Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">CR</span><span>CampusRide<small>UNIVERSITY TRANSPORT</small></span></a>
+  <nav><a href="#booking">Book a seat</a><a href="#my-bookings">My bookings</a><a class="nav-admin" href="admin.html">Admin</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">SMART CAMPUS TRANSPORT</span>
+      <h1>Your journey.<br><em>Your seat.</em></h1>
+      <p>Choose your bus, reserve an available seat and keep your digital booking confirmation.</p>
+      <a class="primary-btn" href="#booking">Book your seat <span>↗</span></a>
+      <div class="hero-note"><span class="live-dot"></span> Live seat availability across devices</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div><div class="road"></div>
+      <div class="bus-illustration"><div class="bus-window"></div><div class="bus-window second"></div><div class="bus-front"></div><div class="wheel one"></div><div class="wheel two"></div></div>
+      <div class="art-label">CAMPUS<br>CONNECT</div>
+    </div>
+  </section>
+
+  <section id="booking" class="section">
+    <div class="section-heading"><div><span class="eyebrow">01 / RESERVATION</span><h2>Find your seat</h2></div><p>Available seats update automatically.</p></div>
+    <div id="connectionBanner" class="notice">Connecting to secure booking service…</div>
+    <div class="booking-layout">
+      <div class="panel bus-panel">
+        <div class="panel-title"><div><span class="eyebrow">SELECT YOUR BUS</span><h3>Choose a journey</h3></div><span class="live-pill"><i></i> LIVE</span></div>
+        <div class="bus-picker">
+          <button class="bus-choice active" data-bus="1"><b>01</b><span>Bus One<small>Campus Route</small></span><strong>→</strong></button>
+          <button class="bus-choice" data-bus="2"><b>02</b><span>Bus Two<small>Campus Route</small></span><strong>→</strong></button>
+          <button class="bus-choice" data-bus="3"><b>03</b><span>Bus Three<small>Campus Route</small></span><strong>→</strong></button>
+        </div>
+        <div class="seat-legend"><span><i class="seat-key available"></i> Available</span><span><i class="seat-key selected"></i> Selected</span><span><i class="seat-key booked"></i> Booked</span></div>
+        <div class="bus-cabin">
+          <div class="driver-row"><span>DRIVER</span><span class="steering">◉</span></div>
+          <div id="seatGrid" class="seat-grid" aria-label="Bus seats"></div>
+          <div class="cabin-foot">FRONT OF THE BUS</div>
+        </div>
+      </div>
+      <aside class="panel form-panel">
+        <span class="eyebrow">02 / YOUR DETAILS</span><h3>Booking information</h3>
+        <p class="muted">Select an available seat to continue.</p>
+        <div class="selected-seat-card"><span>YOUR SELECTION</span><strong id="selectedSeat">No seat selected</strong><small id="selectedBus">Bus One</small></div>
+        <form id="bookingForm">
+          <label>Full name<input id="fullName" maxlength="70" required placeholder="Enter your name"></label>
+          <label>Department<input id="department" maxlength="60" required placeholder="e.g. CSTE"></label>
+          <label>Batch<input id="batch" maxlength="20" required placeholder="e.g. 20"></label>
+          <label>Mobile number<input id="mobile" inputmode="tel" maxlength="20" required placeholder="01XXXXXXXXX"></label>
+          <button class="primary-btn full" id="bookBtn" type="submit" disabled>Confirm booking <span>→</span></button>
+        </form>
+        <p class="fine-print">A seat is reserved only after the database confirms the booking. Please check your details before submitting.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="my-bookings" class="section my-section">
+    <div class="section-heading"><div><span class="eyebrow">03 / YOUR ACTIVITY</span><h2>My bookings</h2></div><p>Bookings made in this browser profile.</p></div>
+    <div id="myBookings" class="my-bookings"><div class="empty-state">Your confirmed bookings will appear here.</div></div>
+  </section>
+</main>
+<footer><span>CampusRide</span><span>University Transport Booking</span><a href="admin.html">Administration ↗</a></footer>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card"><button id="closeModal" class="close-btn" aria-label="Close">×</button><span class="eyebrow">BOOKING CONFIRMED</span><h2 id="modalTitle">Your seat is reserved.</h2><p id="modalMessage"></p><div id="ticketPreview" class="ticket-preview"></div><button id="downloadTicket" class="primary-btn full">Download ticket PDF ↓</button></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
